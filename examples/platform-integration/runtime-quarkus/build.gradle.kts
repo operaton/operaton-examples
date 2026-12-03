@@ -1,6 +1,6 @@
 plugins {
     java
-    id("io.quarkus") version "3.40.1.2"
+    id("io.quarkus") version "3.40.2"
 }
 
 group = "org.operaton.examples"
