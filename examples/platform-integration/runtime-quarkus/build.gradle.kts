@@ -16,7 +16,7 @@ repositories {
     mavenCentral()
 }
 
-val quarkusVersion = "3.40.1.2"
+val quarkusVersion = "3.40.2"
 val operatonVersion = "2.2.2"
 
 dependencies {
