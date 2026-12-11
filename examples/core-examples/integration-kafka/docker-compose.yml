@@ -15,7 +15,7 @@ services:
       retries: 10
 
   kafka:
-    image: confluentinc/cp-kafka:7.9.10
+    image: confluentinc/cp-kafka:7.9.11
     container_name: integration-kafka-kafka
     ports:
       - "9092:9092"
