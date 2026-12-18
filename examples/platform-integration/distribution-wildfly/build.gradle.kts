@@ -20,7 +20,7 @@ repositories {
     mavenCentral()
 }
 
-val springBootVersion = "4.2.0"
+val springBootVersion = "4.2.1"
 val operatonVersion = "2.2.2"
 val testcontainersVersion = "2.0.5"
 
