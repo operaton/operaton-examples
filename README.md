@@ -20,7 +20,7 @@ example means testing its processes against real integrations.
 cd examples/core-examples/getting-started
 docker compose up -d --wait # start PostgreSQL (and example-specific services)
 ./mvnw spring-boot:run      # or: ./gradlew bootRun
-# Cockpit/Tasklist: http://localhost:8080  (demo/demo)
+# Web apps: http://localhost:8080  (demo/demo)
 ./mvnw verify               # or: ./gradlew build — runs Testcontainers ITs
 ```
 

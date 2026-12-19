@@ -2,7 +2,7 @@ import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
     java
-    id("org.springframework.boot") version "4.1.0"
+    id("org.springframework.boot") version "4.1.3"
 }
 
 group = "org.operaton.examples"
@@ -18,13 +18,13 @@ repositories {
     mavenCentral()
 }
 
-val operatonVersion = "2.1.6"
+val operatonVersion = "2.2.2"
 
 dependencies {
     implementation(enforcedPlatform(SpringBootPlugin.BOM_COORDINATES))
     implementation(platform("org.operaton.bpm:operaton-bom:$operatonVersion"))
 
-    implementation("org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter-webapp")
+    implementation("org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter-webapp-neo")
     implementation("org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter-rest")
     runtimeOnly("org.postgresql:postgresql")
 

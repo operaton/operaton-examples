@@ -9,16 +9,22 @@ import org.operaton.bpm.engine.runtime.ProcessInstance;
 import org.operaton.bpm.engine.task.Task;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Testcontainers
 class OrderApprovalProcessIT {
 
@@ -29,6 +35,18 @@ class OrderApprovalProcessIT {
     @Autowired RuntimeService runtimeService;
     @Autowired TaskService taskService;
     @Autowired HistoryService historyService;
+    @LocalServerPort int port;
+
+    @Test
+    void neoWebappsAreServedAtTheRoot() throws IOException, InterruptedException {
+        HttpResponse<String> index = get("/");
+        assertThat(index.statusCode()).isEqualTo(200);
+        assertThat(index.body()).contains("<html");
+
+        HttpResponse<String> config = get("/config.json");
+        assertThat(config.statusCode()).isEqualTo(200);
+        assertThat(config.body()).contains("\"basic\"");
+    }
 
     @Test
     void smallOrderIsApprovedAutomatically() {
@@ -69,6 +87,13 @@ class OrderApprovalProcessIT {
 
         HistoricProcessInstance historic = historicInstance(instance);
         assertThat(historic.getEndActivityId()).isEqualTo("EndEvent_OrderRejected");
+    }
+
+    private HttpResponse<String> get(String path) throws IOException, InterruptedException {
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).build();
+            return client.send(request, HttpResponse.BodyHandlers.ofString());
+        }
     }
 
     private ProcessInstance startOrder(int quantity, double unitPrice) {

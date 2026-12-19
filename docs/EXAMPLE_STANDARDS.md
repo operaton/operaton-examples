@@ -89,6 +89,11 @@ examples/NN-short-name/
   Operaton Cockpit and bpmn.io — a model without diagram interchange is
   not "well modeled".
 - User tasks use `operaton:candidateGroups` (not hard-coded assignees).
+- Every user task a reader is meant to complete in the web apps declares a
+  form — at least a generated form (`operaton:formData` with one
+  `operaton:formField` per variable the task sets). The Neo web apps (§7a)
+  have no generic "add variables" form: a user task without a form shows
+  *Could not load form* and cannot be completed from the UI.
 - Service tasks use `operaton:delegateExpression="${beanName}"` referencing a
   Spring bean (not `operaton:class`), unless the example demonstrates
   otherwise.
@@ -136,11 +141,53 @@ examples/NN-short-name/
   `<Name>Application`.
 - `application.yaml` (not `.properties`); datasource points at the
   docker-compose PostgreSQL; an admin user `demo/demo` is configured via
-  `operaton.bpm.admin-user` so Cockpit/Tasklist are never empty.
+  `operaton.bpm.admin-user` so the web apps are never empty.
 - Additional users/groups seeded idempotently (DataInitializer component or
   `data.sql`), using human names (`alice`, `bob`), never `user1`.
 - Delegates are complete, runnable implementations — never stubs that log
   "TODO".
+
+## 7a. Web apps — Neo by default
+
+Examples that feature the Operaton web apps use the new **Neo** web apps, not
+the legacy Cockpit/Tasklist/Admin apps. Reference:
+`examples/core-examples/getting-started`.
+
+- Requires Operaton **2.2.0 or later** (the Neo starter is managed by
+  `operaton-bom` from 2.2.0 on).
+- Dependency: `org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter-webapp-neo`
+  (no version — the BOM manages it) **instead of**
+  `operaton-bpm-spring-boot-starter-webapp`. Never ship both.
+- Neo is disabled by default at starter level; enable it in
+  `application.yaml`:
+  ```yaml
+  operaton:
+    bpm:
+      webapp:
+        neo:
+          enabled: true
+  ```
+  Keep the default application path (the app root, `http://localhost:8080/`);
+  do not set `application-path` unless the example is about it.
+- Neo talks to the engine through its own `/api/engine/...` endpoints, so
+  it does not need `operaton-bpm-spring-boot-starter-rest`. Keep the REST
+  starter only when the README walkthrough or the example itself uses
+  `/engine-rest` (e.g. `curl` steps).
+- Neo shows one application with **Tasks**, **Processes**, **Decisions**,
+  **Deployments**, **Batches**, **Migrations** and **Admin** in its menu.
+  READMEs name these menu entries, not "Cockpit" or "Tasklist". History
+  (finished instances) is under **Processes** → **Enable History Mode**.
+- Login is a username/password form (`demo` / `demo`, §7); with Spring
+  Security OAuth2 client registrations present it switches to OAuth2 login
+  on its own (`operaton.bpm.webapp.neo.auth-mode`, default `auto`).
+- User tasks need forms (§4).
+- Testing: the IT runs with `webEnvironment = RANDOM_PORT` and asserts that
+  `GET /` returns the SPA (HTTP 200, HTML) and `GET /config.json` returns
+  the client configuration (`"authMode":"basic"` without OAuth2). Use the
+  JDK `HttpClient` with `@LocalServerPort` — no extra test dependency.
+- The README walkthrough is clicked through in Neo before it is written
+  (§8): menu names, the *Assignee* → **Claim** step, form labels and
+  **Complete Task** must match what the UI shows.
 
 ## 8. Documentation
 
@@ -166,10 +213,10 @@ Every example README contains, in this order:
 4. **Prerequisites** — JDK 21, Docker; exact versions.
 5. **Run it** — Include `chmod +x mvnw gradlew` before executing the wrappers
    (required on macOS/Linux). Then show both `./mvnw spring-boot:run` and
-   `./gradlew bootRun`; include URLs and credentials for Cockpit/Tasklist
+   `./gradlew bootRun`; include URLs and credentials for the web apps
    (http://localhost:8080, demo/demo). Assume the terminal starts at the
    example root directory (no `cd` needed).
-6. **Walk through it** — numbered manual walkthrough (Tasklist clicks and/or
+6. **Walk through it** — numbered manual walkthrough (web app clicks and/or
    `curl` commands) covering the happy path and one alternative path.
 7. **How it works** — short prose linking model elements to code
    (file links, not code dumps).
@@ -194,7 +241,9 @@ Every example README contains, in this order:
 ```
 - [ ] ./mvnw verify passes from clean checkout (failsafe ran > 0 ITs)
 - [ ] ./gradlew build passes from clean checkout
-- [ ] docker compose up -d && ./mvnw spring-boot:run works, Cockpit reachable
+- [ ] docker compose up -d && ./mvnw spring-boot:run works, web apps reachable
+- [ ] §7a web apps: Neo starter (not the legacy one), `webapp.neo.enabled: true`, IT asserts `/` and `/config.json`
+- [ ] Every user task completed in the walkthrough has a form; walkthrough clicked through in Neo
 - [ ] BPMN/DMN use operaton namespace, have DI, names, historyTimeToLive
 - [ ] ITs use Testcontainers (PostgreSQL + real integrations), no H2, no sleeps
 - [ ] Happy path + alternative path tested end-to-end
@@ -239,7 +288,7 @@ Applies to: `20-distribution-tomcat`, `21-distribution-wildfly`
 | §5 Testcontainers IT | **Applies — modified** | IT starts `operaton/tomcat` or `operaton/wildfly` + Postgres as `GenericContainer`; copies the built WAR in; drives process via engine REST API |
 | §7 `demo/demo` admin user | **Applies** — pre-seeded in the container image | — |
 | §6 docker-compose | **Applies** | Postgres + distribution container with `DB_*` env + WAR volume-mounted |
-| Version pinning | **Split** | Library version from root README; image tag pinned to `2.1.1` (see version table) |
+| Version pinning | **Split** | Library version from root README; image tag pinned to `2.2.2` (see version table) |
 | All other §1–§4, §8–§9 rules | **Apply unchanged** | — |
 
 ### Shape C — Container-only / no application JAR (example 22)
@@ -276,4 +325,4 @@ Applies to: `integration-keycloak`
 
 The root `README.md` version table includes a **Distribution images** row for
 `operaton/tomcat`, `operaton/wildfly`, and `operaton/operaton`. The image tag
-(`2.1.1`) may differ from the embedded library version; both are correct.
+(`2.2.2`) may differ from the embedded library version; both are correct.

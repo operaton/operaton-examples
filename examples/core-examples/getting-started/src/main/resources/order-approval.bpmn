@@ -17,6 +17,11 @@ Copyright 2026 the Operaton contributors. Licensed under the Apache License, Ver
       <bpmn:outgoing>Flow_AutoApprove</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="UserTask_ApproveOrder" name="Approve order" operaton:candidateGroups="approvers">
+      <bpmn:extensionElements>
+        <operaton:formData>
+          <operaton:formField id="approved" label="Approve this order" type="boolean" />
+        </operaton:formData>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_NeedsApproval</bpmn:incoming>
       <bpmn:outgoing>Flow_ToDecisionGateway</bpmn:outgoing>
     </bpmn:userTask>
