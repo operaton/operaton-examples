@@ -30,7 +30,7 @@ against an external Keycloak server via the standard login dialog.
 
 - JDK 21
 - Docker (recent version)
-- Internet access for first build (downloads `operaton-keycloak-run-2.1.0.jar` from Maven Central)
+- Internet access for first build (downloads `operaton-keycloak-run-2.2.0.jar` from Maven Central)
 
 ## Run it
 
@@ -84,7 +84,7 @@ docker compose down
 
 ## How it works
 
-**`Dockerfile`** — extends `operaton/operaton:2.1.1` with two additions:
+**`Dockerfile`** — extends `operaton/operaton:2.2.2` with two additions:
 - `ADD … /operaton/configuration/userlib/` — drops the fat jar (all transitive dependencies
   bundled, including httpclient5 and caffeine) into the userlib directory where the run
   distribution auto-discovers plugins.

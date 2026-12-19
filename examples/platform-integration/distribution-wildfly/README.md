@@ -66,7 +66,7 @@ curl "http://localhost:8080/engine-rest/history/activity-instance?activityType=n
 - `CheckDocumentDelegate` is a plain Java class referenced via `operaton:class` in the BPMN — no CDI container needed on the WildFly image.
 - `WEB-INF/jboss-deployment-structure.xml` declares module dependencies so WildFly exposes the Operaton engine classes to the WAR classloader.
 - The `operaton/wildfly` image provides the Operaton engine as a shared service; the WAR is a thin overlay containing only the delegate and the BPMN model.
-- WAR classes must be compiled for JDK 17 (`--release 17`) because the `operaton/wildfly:2.1.1` distribution image runs OpenJDK 17; compiling for JDK 21 causes a `UnsupportedClassVersionError` at deploy time.
+- WAR classes must be compiled for JDK 17 (`--release 17`) because the `operaton/wildfly:2.2.2` distribution image runs OpenJDK 17; compiling for JDK 21 causes a `UnsupportedClassVersionError` at deploy time.
 
 ## Run the tests
 

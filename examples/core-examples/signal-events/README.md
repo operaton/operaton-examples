@@ -28,7 +28,7 @@ This example demonstrates **signal events in Operaton**: a signal intermediate t
 
 - JDK 21
 - Docker (tested with Rancher Desktop 1.x / Docker Desktop 4.x)
-- Operaton 2.1.0, Spring Boot 4.0.6
+- Operaton 2.2.2, Spring Boot 4.1.3
 
 ## Run it
 

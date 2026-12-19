@@ -26,7 +26,7 @@ beforeAll(async () => {
     .withWaitStrategy(Wait.forListeningPorts())
     .start();
 
-  engine = await new GenericContainer("operaton/operaton:2.1.1")
+  engine = await new GenericContainer("operaton/operaton:2.2.2")
     .withNetwork(network)
     .withCommand(["./operaton.sh", "--rest", "--webapps"])
     .withEnvironment({

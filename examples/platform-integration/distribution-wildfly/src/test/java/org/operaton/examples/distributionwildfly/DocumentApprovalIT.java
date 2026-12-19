@@ -39,7 +39,7 @@ class DocumentApprovalIT {
         .withPassword("operaton");
 
     @Container
-    static GenericContainer<?> wildfly = new GenericContainer<>("operaton/wildfly:2.1.1")
+    static GenericContainer<?> wildfly = new GenericContainer<>("operaton/wildfly:2.2.2")
         .dependsOn(postgres)
         .withNetwork(NETWORK)
         .withEnv("DB_URL", "jdbc:postgresql://" + DB_ALIAS + ":5432/operaton")

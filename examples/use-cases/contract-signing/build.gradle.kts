@@ -1,6 +1,6 @@
 plugins {
     java
-    id("org.springframework.boot") version "4.0.3"
+    id("org.springframework.boot") version "4.1.3"
     id("io.spring.dependency-management") version "1.1.4"
 }
 
@@ -14,8 +14,8 @@ repositories {
 
 dependencyManagement {
     imports {
-        mavenBom("org.springframework.boot:spring-boot-dependencies:4.0.3")
-        mavenBom("org.operaton.bpm:operaton-bom:2.1.6")
+        mavenBom("org.springframework.boot:spring-boot-dependencies:4.1.3")
+        mavenBom("org.operaton.bpm:operaton-bom:2.2.2")
         mavenBom("software.amazon.awssdk:bom:2.29.0")
     }
 }

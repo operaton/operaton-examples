@@ -34,7 +34,7 @@ class DocumentApprovalIT {
         .withPassword("operaton");
 
     @Container
-    static GenericContainer<?> tomcat = new GenericContainer<>("operaton/tomcat:2.1.1")
+    static GenericContainer<?> tomcat = new GenericContainer<>("operaton/tomcat:2.2.2")
         .dependsOn(postgres)
         .withNetwork(NETWORK)
         .withEnv("DB_URL", "jdbc:postgresql://" + DB_ALIAS + ":5432/operaton")

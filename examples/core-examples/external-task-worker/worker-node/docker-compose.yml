@@ -15,7 +15,7 @@ services:
       retries: 10
 
   operaton:
-    image: operaton/operaton:2.1.1
+    image: operaton/operaton:2.2.2
     container_name: external-task-worker-node-engine
     # Explicit flags enable REST + Webapps without the bundled invoice example
     command: ["./operaton.sh", "--rest", "--webapps"]

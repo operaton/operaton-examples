@@ -31,7 +31,7 @@ examples:
       The Operaton REST API and Cockpit are available at `localhost:8080` via `docker compose up`.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: beginner
     tags:
@@ -67,7 +67,7 @@ examples:
       that asserts both the happy path and the error boundary path.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: beginner
     tags:
@@ -106,7 +106,7 @@ examples:
       to keep the setup simple, but the pattern applies equally to separate deployments.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -142,7 +142,7 @@ examples:
       The integration test uses the `TaskService` directly; no Tasklist UI is required.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: beginner
     tags:
@@ -177,7 +177,7 @@ examples:
       Rules are in a `.dmn` file; swapping them requires no Java code changes.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -215,7 +215,7 @@ examples:
       Real-world patterns: order placed → order shipped, payment initiated → payment confirmed.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -253,7 +253,7 @@ examples:
       Knowing how to test timers without real wall-clock waiting is essential for CI.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -290,7 +290,7 @@ examples:
       Compensation in BPMN does not use database rollback — it executes compensating business logic.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -328,7 +328,7 @@ examples:
       Real-world use: send to N reviewers in parallel, continue once K have responded.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -368,7 +368,7 @@ examples:
       This pattern applies equally to any HTTP-based downstream (payment, scoring, inventory).
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -405,7 +405,7 @@ examples:
       The test infrastructure covers the real SMTP path; no mock is used for the mail sender.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -443,7 +443,7 @@ examples:
       Pattern applies to any event-driven integration (RabbitMQ, AWS SQS, Azure Service Bus).
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -480,7 +480,7 @@ examples:
       Real-world use: invoice processing calling a shared "payment" sub-process.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -520,7 +520,7 @@ examples:
       Use signals for publish/subscribe across process instances; use messages for targeted delivery.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -560,7 +560,7 @@ examples:
       Contrasts with boundary events: event subprocesses apply to the entire enclosing scope.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -597,7 +597,7 @@ examples:
       Inclusive gateways model "do A, and optionally B and/or C" — common in approval and enrichment flows.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -638,7 +638,7 @@ examples:
       Essential for production deployments where service calls must survive transient failures.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -679,7 +679,7 @@ examples:
         and remains empty on paths that skip user tasks
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -719,7 +719,7 @@ examples:
       Perfect starting point for understanding how Operaton handles transient service failures.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: beginner
     tags:
@@ -761,7 +761,7 @@ examples:
         CompleteTask) appear in the audit log with non-negative durations
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -803,7 +803,7 @@ examples:
         the new fraud-check step executes
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -844,7 +844,7 @@ examples:
         read and modified in the next, asserted from history at the end
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -888,7 +888,7 @@ examples:
       see each other's process data.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -928,7 +928,7 @@ examples:
         report structure contains the expected user and service tasks
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -967,7 +967,7 @@ examples:
         asserts the correct end state; the BPMN never exists as a file on disk
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1004,7 +1004,7 @@ examples:
       - **Comparison** — side-by-side view of when to use unit tests vs integration tests
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1055,7 +1055,7 @@ examples:
       registration mechanism; the full implementation is ~50 lines of Java.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1099,7 +1099,7 @@ examples:
       Two test scenarios: order total < 1000 → approved; total ≥ 1000 → rejected.
     buildSystem: maven
     runtime: quarkus
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1128,7 +1128,7 @@ examples:
       Shows the **process application / shared engine** deployment model on Tomcat — the traditional
       Java EE approach where the engine runs in the servlet container and WARs register themselves.
 
-      - **`operaton/tomcat:2.1.1`** — the official Operaton Tomcat distribution Docker image;
+      - **`operaton/tomcat:2.2.2`** — the official Operaton Tomcat distribution Docker image;
         engine and REST API pre-installed, no Spring Boot involved
       - **`ServletProcessApplication`** — extends Operaton's base class, annotated `@WebListener`
         and `@ProcessApplication`; Tomcat auto-initialises it on WAR deploy
@@ -1136,7 +1136,7 @@ examples:
       - **`operaton:class`** — plain Java delegate referenced by FQN; no CDI or Spring required
       - **WAR bytecode at JDK 17** — the Tomcat image ships OpenJDK 17; main sources must
         compile at `--release 17` (test sources can stay at 21)
-      - **Testcontainers e2e IT** — `GenericContainer("operaton/tomcat:2.1.1")` + `PostgreSQLContainer`
+      - **Testcontainers e2e IT** — `GenericContainer("operaton/tomcat:2.2.2")` + `PostgreSQLContainer`
         on a shared Docker network; WAR mounted at startup; REST API assertions with RestAssured
       - **History endpoint** — `GET /engine-rest/history/activity-instance?activityType=noneEndEvent`
         is the correct way to assert the end event (the `/history/process-instance` response has
@@ -1145,7 +1145,7 @@ examples:
       Two test paths: invoice → EndEvent_Approved; contract → EndEvent_Review.
     buildSystem: maven
     runtime: other
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1175,7 +1175,7 @@ examples:
       The **WildFly** counterpart to the Tomcat distribution example — same process application
       model, different container, with WildFly-specific CDI wiring.
 
-      - **`operaton/wildfly:2.1.1`** — the official Operaton WildFly distribution Docker image;
+      - **`operaton/wildfly:2.2.2`** — the official Operaton WildFly distribution Docker image;
         Operaton is installed as a WildFly subsystem module
       - **`ServletProcessApplication`** — same Java EE approach as Tomcat; `@WebListener` and
         `@ProcessApplication` on the WAR's entry point class
@@ -1184,14 +1184,14 @@ examples:
       - **Autodeploy directory** — WAR is mounted at
         `/opt/jboss/wildfly/standalone/deployments/`; WildFly picks it up and creates
         `*.war.deployed` on success
-      - **Testcontainers e2e IT** — `GenericContainer("operaton/wildfly:2.1.1")` with a 300s
+      - **Testcontainers e2e IT** — `GenericContainer("operaton/wildfly:2.2.2")` with a 300s
         startup timeout (WildFly takes longer than Tomcat to initialise the subsystem)
       - **Same REST assertion pattern** as the Tomcat example — `history/activity-instance?activityType=noneEndEvent`
 
       Demonstrates that the same process application source is portable across Tomcat and WildFly.
     buildSystem: maven
     runtime: other
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1233,7 +1233,7 @@ examples:
       and escalation triggered.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1274,7 +1274,7 @@ examples:
       Covers the full spectrum: external system → rules engine → human task → notification.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -1317,7 +1317,7 @@ examples:
       enterprise workflows without code sprawl.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -1358,7 +1358,7 @@ examples:
       A production-grade template for multi-service order orchestration.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -1399,7 +1399,7 @@ examples:
       - **ISO-8601 timer from process variable** — `${documentDeadline}` in `timeDuration`
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1440,7 +1440,7 @@ examples:
         intermediate compensation throw; this example uses the BPMN transaction construct itself
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1481,7 +1481,7 @@ examples:
       interrupt) and signals (which broadcast to all subscribers).
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1524,7 +1524,7 @@ examples:
       and `superProcessInstanceId` history queries to verify child invocation count.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1569,7 +1569,7 @@ examples:
       concurrent buyer instances.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1609,7 +1609,7 @@ examples:
       - **Testcontainers** — real PostgreSQL + real Kafka (KRaft mode) in every IT
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.2"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:
@@ -1651,7 +1651,7 @@ examples:
         query asserting users/groups sourced from Keycloak
     buildSystem: maven
     runtime: operaton-run
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -1693,7 +1693,7 @@ examples:
         includes the LLM rationale; Mailpit catches both in tests and locally
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: advanced
     tags:
@@ -1727,7 +1727,7 @@ examples:
       and LLM-drafted email notifications.
     buildSystem: maven
     runtime: spring-boot
-    operatonVersion: "2.1.1"
+    operatonVersion: "2.2.2"
     javaVersion: "21"
     complexity: intermediate
     tags:

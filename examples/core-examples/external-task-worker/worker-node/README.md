@@ -33,7 +33,7 @@ The model is owned by the parent example — see
 ## Run it
 
 ```bash
-docker compose up -d --wait      # PostgreSQL + operaton/operaton:2.1.1, auto-deploys the BPMN
+docker compose up -d --wait      # PostgreSQL + operaton/operaton:2.2.2, auto-deploys the BPMN
 npm install
 npm start                        # node worker.js — polls http://localhost:8080/engine-rest
 ```
@@ -91,7 +91,7 @@ Stop the stack with `docker compose down -v` when finished.
   | Business error | `handleBpmnError(task, "OUT_OF_STOCK", msg)` | `handleBpmnError(task, "OUT_OF_STOCK", msg)` |
   | Transient failure | `handleFailure(task, msg, details, retries, timeout)` | `handleFailure(task, { errorMessage, errorDetails, retries, retryTimeout })` |
 
-- The engine is the `operaton/operaton:2.1.1` distribution image. The
+- The engine is the `operaton/operaton:2.2.2` distribution image. The
   [docker-compose.yml](docker-compose.yml) mounts the parent example's `.bpmn` into
   `/operaton/configuration/resources`, which the distribution scans and deploys on startup.
 - The worker is a pure client: it never deploys the model and holds no engine state — exactly the
