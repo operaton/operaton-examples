@@ -17,7 +17,7 @@ repositories {
 }
 
 val quarkusVersion = "3.40.2"
-val operatonVersion = "2.2.2"
+val operatonVersion = "2.2.3"
 
 dependencies {
     implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:$quarkusVersion"))
