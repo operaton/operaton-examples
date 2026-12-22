@@ -18,7 +18,7 @@ repositories {
     mavenCentral()
 }
 
-val operatonVersion = "2.2.2"
+val operatonVersion = "2.2.3"
 
 dependencies {
     implementation(enforcedPlatform(SpringBootPlugin.BOM_COORDINATES))
