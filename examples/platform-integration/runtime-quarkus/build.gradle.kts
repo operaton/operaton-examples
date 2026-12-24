@@ -1,6 +1,6 @@
 plugins {
     java
-    id("io.quarkus") version "3.40.2"
+    id("io.quarkus") version "3.40.2.1"
 }
 
 group = "org.operaton.examples"
@@ -16,7 +16,7 @@ repositories {
     mavenCentral()
 }
 
-val quarkusVersion = "3.40.2"
+val quarkusVersion = "3.40.2.1"
 val operatonVersion = "2.2.2"
 
 dependencies {
