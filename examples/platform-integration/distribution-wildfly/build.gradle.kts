@@ -21,7 +21,7 @@ repositories {
 }
 
 val springBootVersion = "4.2.1"
-val operatonVersion = "2.2.2"
+val operatonVersion = "2.2.3"
 val testcontainersVersion = "2.0.5"
 
 dependencies {
