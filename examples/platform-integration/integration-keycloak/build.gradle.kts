@@ -26,7 +26,7 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation("io.rest-assured:rest-assured:5.5.7")
     testImplementation("org.assertj:assertj-core:3.27.7")
-    testImplementation("org.awaitility:awaitility:4.4.0")
+    testImplementation("org.awaitility:awaitility:4.4.1")
     testImplementation("org.slf4j:slf4j-simple:2.0.20")
 }
 
