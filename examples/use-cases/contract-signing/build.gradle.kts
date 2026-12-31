@@ -16,7 +16,7 @@ dependencyManagement {
     imports {
         mavenBom("org.springframework.boot:spring-boot-dependencies:4.2.1")
         mavenBom("org.operaton.bpm:operaton-bom:2.2.3")
-        mavenBom("software.amazon.awssdk:bom:2.61.6")
+        mavenBom("software.amazon.awssdk:bom:2.61.7")
     }
 }
 
